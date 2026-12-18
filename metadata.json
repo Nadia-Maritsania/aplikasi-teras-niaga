@@ -1,0 +1,6 @@
+{
+  "name": "KasirNiaga POS — Toserba & Rumah Makan",
+  "description": "Aplikasi Point of Sale (POS) dan manajemen bisnis terpadu untuk operasional Toserba dan Rumah Makan dengan monitor dapur real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,817 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna sistem POS beserta peran aksesnya.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "kasir", "dapur"],
+          "maxLength": 20
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["uid", "name", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Penanda hak akses administrator tepercaya.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "ShiftRecord": {
+      "title": "ShiftRecord",
+      "description": "Catatan buka dan tutup shift laci kasir.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cashierId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cashierName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "closed"],
+          "maxLength": 20
+        },
+        "openingCash": {
+          "type": "number"
+        },
+        "cashSales": {
+          "type": "number"
+        },
+        "nonCashSales": {
+          "type": "number"
+        },
+        "expectedCash": {
+          "type": "number"
+        },
+        "actualCash": {
+          "type": "number"
+        },
+        "variance": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "openedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "closedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "cashierId",
+        "cashierName",
+        "status",
+        "openingCash",
+        "cashSales",
+        "nonCashSales",
+        "expectedCash",
+        "openedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductItem": {
+      "title": "ProductItem",
+      "description": "Produk Toserba maupun Menu Rumah Makan.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "businessUnit": {
+          "type": "string",
+          "enum": ["toserba", "rumah_makan"],
+          "maxLength": 30
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sku": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "barcode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "costPrice": {
+          "type": "number"
+        },
+        "sellPrice": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "minStock": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Daftar varian ukuran/porsi atau level rasa khusus untuk menu Rumah Makan."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "businessUnit",
+        "category",
+        "costPrice",
+        "sellPrice",
+        "isAvailable",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Header transaksi penjualan kasir terpadu.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "receiptNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "shiftId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cashierId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cashierName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["retail", "dine_in", "take_away"],
+          "maxLength": 20
+        },
+        "tableNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "itemsSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "itemsCount": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["tunai", "qris", "transfer"],
+          "maxLength": 20
+        },
+        "amountPaid": {
+          "type": "number"
+        },
+        "changeAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "voided"],
+          "maxLength": 20
+        },
+        "voidReason": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "receiptNo",
+        "shiftId",
+        "cashierId",
+        "cashierName",
+        "orderType",
+        "itemsCount",
+        "subtotal",
+        "discount",
+        "taxAmount",
+        "total",
+        "paymentMethod",
+        "amountPaid",
+        "changeAmount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TransactionLineItem": {
+      "title": "TransactionLineItem",
+      "description": "Rincian item dalam sebuah transaksi.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "transactionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "businessUnit": {
+          "type": "string",
+          "enum": ["toserba", "rumah_makan"],
+          "maxLength": 30
+        },
+        "qty": {
+          "type": "number"
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "costPrice": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 160
+        }
+      },
+      "required": ["ownerId", "transactionId", "productId", "name", "businessUnit", "qty", "unitPrice", "costPrice"]
+    },
+    "KitchenOrder": {
+      "title": "KitchenOrder",
+      "description": "Antrean pesanan makanan dan minuman untuk Kitchen Display System.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "transactionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "receiptNo": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["dine_in", "take_away"],
+          "maxLength": 20
+        },
+        "tableNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "cashierName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["baru", "dimasak", "siap", "selesai"],
+          "maxLength": 20
+        },
+        "itemsSummary": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "transactionId",
+        "receiptNo",
+        "orderType",
+        "cashierName",
+        "status",
+        "itemsSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "KitchenOrderItem": {
+      "title": "KitchenOrderItem",
+      "description": "Item menu pada tiket pesanan dapur.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "qty": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 160
+        }
+      },
+      "required": ["ownerId", "orderId", "productName", "qty"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Pengaturan identitas usaha, pajak, dan struk thermal.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "storeAddress": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "storePhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "taxEnabled": {
+          "type": "boolean"
+        },
+        "taxRate": {
+          "type": "number"
+        },
+        "serviceChargeRate": {
+          "type": "number"
+        },
+        "receiptFooter": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "printerWidth": {
+          "type": "string",
+          "enum": ["58mm", "80mm"],
+          "maxLength": 10
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeName",
+        "storeAddress",
+        "storePhone",
+        "taxEnabled",
+        "taxRate",
+        "serviceChargeRate",
+        "receiptFooter",
+        "printerWidth",
+        "updatedAt"
+      ]
+    },
+    "PromoRule": {
+      "title": "PromoRule",
+      "description": "Aturan diskon dan promo otomatis untuk produk, kategori, maupun pelanggan member.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "promoType": {
+          "type": "string",
+          "enum": ["weekly", "member", "general"],
+          "maxLength": 20
+        },
+        "targetScope": {
+          "type": "string",
+          "enum": ["all", "category", "product"],
+          "maxLength": 20
+        },
+        "targetValue": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "discountType": {
+          "type": "string",
+          "enum": ["percent", "fixed"],
+          "maxLength": 20
+        },
+        "discountValue": {
+          "type": "number"
+        },
+        "minSubtotal": {
+          "type": "number"
+        },
+        "autoApply": {
+          "type": "boolean"
+        },
+        "activeDays": {
+          "type": "array"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "promoType",
+        "targetScope",
+        "targetValue",
+        "discountType",
+        "discountValue",
+        "minSubtotal",
+        "autoApply",
+        "activeDays",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupplierRecord": {
+      "title": "SupplierRecord",
+      "description": "Data pemasok atau distributor barang toserba dan bahan rumah makan.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "contactPerson": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "contactPerson",
+        "phone",
+        "address",
+        "category",
+        "notes",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StockPurchaseRecord": {
+      "title": "StockPurchaseRecord",
+      "description": "Catatan riwayat pembelian stok barang masuk dari supplier.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "supplierId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "supplierName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "qty": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "unitCost": {
+          "type": "number"
+        },
+        "totalCost": {
+          "type": "number"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["lunas", "tempo"],
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "purchasedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "invoiceNo",
+        "supplierId",
+        "supplierName",
+        "productId",
+        "productName",
+        "qty",
+        "unit",
+        "unitCost",
+        "totalCost",
+        "paymentStatus",
+        "notes",
+        "purchasedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pengguna dan peran akses (PII dibatasi ke pemilik atau admin)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Koleksi penanda administrator tepercaya."
+    },
+    "/shifts/{shiftId}": {
+      "schema": { "$ref": "#/entities/ShiftRecord" },
+      "description": "Data shift kasir (buka/tutup laci kas)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductItem" },
+      "description": "Katalog produk Toserba dan Menu Rumah Makan."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "Catatan transaksi penjualan."
+    },
+    "/transactions/{transactionId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/TransactionLineItem" },
+      "description": "Rincian item transaksi penjualan."
+    },
+    "/kitchen_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/KitchenOrder" },
+      "description": "Antrean tiket pesanan dapur (KDS)."
+    },
+    "/kitchen_orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/KitchenOrderItem" },
+      "description": "Rincian menu pada tiket dapur."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Pengaturan toko dan rumah makan."
+    },
+    "/promos/{promoId}": {
+      "schema": { "$ref": "#/entities/PromoRule" },
+      "description": "Aturan diskon dan promo mingguan, member, produk, serta kategori."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/SupplierRecord" },
+      "description": "Daftar supplier/pemasok barang dan bahan baku."
+    },
+    "/stock_purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/StockPurchaseRecord" },
+      "description": "Riwayat pembelian stok dan barang masuk dari supplier."
+    }
+  }
+}
